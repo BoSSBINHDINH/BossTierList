@@ -502,6 +502,69 @@
         .boss-next { animation: bossNudge 1.3s ease-in-out infinite; }
         @keyframes bossNudge { 50% { transform: translateX(4px); } }
 
+
+        /* ===== Training ===== */
+        @keyframes trIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+        .tr-card { position: relative; display: flex; gap: 16px; padding: 16px; border-radius: 20px; background: #141b26; border: 1px solid #1f2938;
+            animation: trIn .55s cubic-bezier(.22,1,.36,1) backwards; animation-delay: calc(var(--i, 0) * 60ms);
+            transition: transform .4s cubic-bezier(.22,1,.36,1), border-color .3s ease, box-shadow .4s ease; }
+        .tr-card:hover { transform: translateY(-4px); border-color: rgba(74,222,128,.45); box-shadow: 0 18px 38px -16px rgba(0,0,0,.7), 0 0 0 1px rgba(74,222,128,.08); }
+        .tr-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+            background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(74,222,128,.10), transparent 65%); }
+        .tr-card:hover::before { opacity: 1; }
+        .tr-skin { position: relative; width: 112px; flex-shrink: 0; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; border-radius: 16px;
+            background: radial-gradient(ellipse at 50% 85%, rgba(74,222,128,.14), transparent 70%), #10161d; border: 1px solid #1a2230; overflow: visible; min-height: 188px; }
+        .tr-skin img.sk { width: 100%; height: 188px; object-fit: contain; transition: transform .5s cubic-bezier(.34,1.56,.64,1); filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
+        .tr-skin:hover img.sk { transform: translateY(-4px) scale(1.07) rotate(-2deg); }
+        .tr-ribbon { position: absolute; top: 8px; left: 8px; z-index: 2; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 7px; background: rgba(251,191,36,.16); color: #fbbf24; border: 1px solid rgba(251,191,36,.35); }
+        .tr-pop { position: absolute; z-index: 40; left: 100%; top: 0; margin-left: 10px; width: 250px; padding: 12px; border-radius: 16px; background: rgba(15,22,34,.98); border: 1px solid rgba(100,116,139,.45);
+            box-shadow: 0 18px 40px -10px rgba(0,0,0,.75); opacity: 0; transform: translateX(-8px) scale(.95); pointer-events: none; transition: opacity .2s ease, transform .3s cubic-bezier(.34,1.56,.64,1); }
+        .tr-skin:hover .tr-pop, .tr-skin:focus-within .tr-pop { opacity: 1; transform: none; pointer-events: auto; }
+        @media (max-width: 639px) { .tr-card { flex-direction: column; } .tr-skin { width: 100%; min-height: 200px; } .tr-pop { left: 50%; top: auto; bottom: 100%; margin: 0 0 8px -125px; } }
+        .tr-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 6px; border-radius: 99px; font-size: 11px; font-weight: 800; background: #18202a; border: 1px solid #243044; color: #cbd5e1; }
+        .tr-chip img { width: 15px; height: 15px; object-fit: contain; }
+        .tr-price { font-weight: 900; font-size: 13px; padding: 4px 10px; border-radius: 10px; white-space: nowrap; }
+        .tr-price.free { background: rgba(74,222,128,.14); color: #4ade80; border: 1px solid rgba(74,222,128,.4); }
+        .tr-price.paid { background: rgba(251,191,36,.12); color: #fbbf24; border: 1px solid rgba(251,191,36,.35); }
+        .tr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 13px; padding: 9px 16px; border-radius: 12px; cursor: pointer; border: 1px solid transparent;
+            transition: transform .3s cubic-bezier(.34,1.56,.64,1), background-color .25s, border-color .25s, box-shadow .3s; }
+        .tr-btn:hover { transform: translateY(-2px); } .tr-btn:active { transform: scale(.96); }
+        .tr-btn.primary { background: #22c55e; color: #05230f; } .tr-btn.primary:hover { background: #4ade80; box-shadow: 0 10px 24px -8px rgba(74,222,128,.6); }
+        .tr-btn.ghost { background: #18202a; color: #e2e8f0; border-color: #243044; } .tr-btn.ghost:hover { border-color: rgba(74,222,128,.5); }
+        .tr-btn.discord { background: #5865F2; color: #fff; } .tr-btn.discord:hover { background: #4752C4; box-shadow: 0 10px 24px -8px rgba(88,101,242,.6); }
+        .tr-btn.danger { background: rgba(239,68,68,.12); color: #f87171; border-color: rgba(239,68,68,.3); } .tr-btn.danger:hover { background: rgba(239,68,68,.22); }
+        .tr-btn[disabled] { opacity: .55; pointer-events: none; }
+        .tr-filter { padding: 7px 12px; border-radius: 12px; font-size: 12px; font-weight: 800; background: #141b26; border: 1px solid #1f2938; color: #94a3b8; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+            transition: transform .3s cubic-bezier(.34,1.56,.64,1), background-color .25s, border-color .25s, color .25s; }
+        .tr-filter img { width: 16px; height: 16px; object-fit: contain; }
+        .tr-filter:hover { transform: translateY(-2px); color: #fff; border-color: #334155; }
+        .tr-filter.on { background: rgba(74,222,128,.14); border-color: rgba(74,222,128,.55); color: #4ade80; }
+        .tr-input { width: 100%; background: #0f151d; border: 1px solid #1f2938; border-radius: 12px; padding: 11px 14px; color: #f1f5f9; font-weight: 600; font-size: 14px; outline: none; transition: border-color .25s, box-shadow .25s; }
+        .tr-input:focus { border-color: rgba(74,222,128,.7); box-shadow: 0 0 0 3px rgba(74,222,128,.14); }
+        .tr-label { display: block; font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; margin-bottom: 6px; }
+        #trOverlay { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: backdropIn .25s ease both; }
+        @keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+        #trOverlay .tr-modal { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #111a27; border: 1px solid #1f2938; border-radius: 22px; padding: 24px; position: relative;
+            box-shadow: 0 30px 80px -20px rgba(0,0,0,.85); animation: modalPop .45s cubic-bezier(.22,1,.36,1) both; scrollbar-width: none; }
+        #trOverlay .tr-modal::-webkit-scrollbar { display: none; }
+        #trOverlay.closing { animation: backdropOut .2s ease forwards; } #trOverlay.closing .tr-modal { animation: modalOut .2s cubic-bezier(.4,0,1,1) forwards; }
+        .tr-chatbox { display: flex; flex-direction: column; gap: 8px; max-height: 260px; min-height: 90px; overflow-y: auto; padding: 4px 2px; scrollbar-width: thin; }
+        .tr-thread { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: #141b26; border: 1px solid #243044; cursor: pointer; transition: border-color .2s, transform .2s; }
+        .tr-thread:hover { border-color: rgba(74,222,128,.5); transform: translateY(-1px); }
+        .tr-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
+        .tr-bubble { max-width: 82%; padding: 9px 13px; border-radius: 16px; font-size: 14px; font-weight: 600; line-height: 1.45; white-space: pre-wrap; word-break: break-word; animation: trIn .35s cubic-bezier(.22,1,.36,1) both; }
+        .tr-bubble.me { margin-left: auto; background: #166534; color: #ecfdf5; border-bottom-right-radius: 5px; }
+        .tr-bubble.them { background: #1c2636; color: #e2e8f0; border-bottom-left-radius: 5px; }
+        .tr-mode-pick { padding: 8px 12px; border-radius: 12px; border: 1px solid #243044; background: #141b26; color: #94a3b8; font-weight: 800; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+            transition: transform .3s cubic-bezier(.34,1.56,.64,1), background-color .25s, border-color .25s, color .25s; }
+        .tr-mode-pick img { width: 18px; height: 18px; object-fit: contain; } .tr-mode-pick:hover { transform: translateY(-2px); color: #fff; }
+        .tr-mode-pick.on { background: rgba(74,222,128,.15); border-color: rgba(74,222,128,.7); color: #4ade80; transform: scale(1.04); }
+        #trToast { position: fixed; left: 50%; bottom: 28px; z-index: 90; transform: translate(-50%, 20px); opacity: 0; padding: 11px 18px; border-radius: 14px; font-weight: 800; font-size: 14px; background: #111a27; border: 1px solid rgba(74,222,128,.5); color: #e2e8f0;
+            transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.56,.64,1); pointer-events: none; box-shadow: 0 16px 40px -10px rgba(0,0,0,.8); }
+        #trToast.show { opacity: 1; transform: translate(-50%, 0); } #trToast.err { border-color: rgba(248,113,113,.6); }
+        .tr-skeleton { height: 232px; border-radius: 20px; background: linear-gradient(100deg, #141b26 30%, #1a2330 50%, #141b26 70%); background-size: 200% 100%; animation: trShimmer 1.3s linear infinite; }
+        @keyframes trShimmer { to { background-position: -200% 0; } }
+        .tr-card:hover { z-index: 6; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-green-500 selection:text-white">
@@ -531,6 +594,9 @@
                         </button>
                         <button onclick="showPage('rankings')" id="navBtnLeaderboard" class="relative z-10 px-3 md:px-4 py-2 rounded-xl text-slate-400 hover:text-white flex items-center gap-2 transition-colors duration-300 whitespace-nowrap">
                             <i class="fa-solid fa-list-ol text-sm"></i> Bảng Xếp Hạng
+                        </button>
+                        <button onclick="showPage('training')" id="navBtnTraining" class="relative z-10 px-3 md:px-4 py-2 rounded-xl text-slate-400 hover:text-white flex items-center gap-2 transition-colors duration-300 whitespace-nowrap">
+                            <i class="fa-solid fa-dumbbell text-sm"></i> Training
                         </button>
                         <button onclick="goToSection('mod')" id="navBtnMod" class="relative z-10 hidden md:flex px-3 md:px-4 py-2 rounded-xl text-slate-400 hover:text-white transition-colors duration-300 items-center gap-2 whitespace-nowrap">
                             <i class="fa-solid fa-puzzle-piece text-sm"></i> Mod
@@ -934,6 +1000,8 @@
             </div>
         </div>
         </div><!-- /rankingsPage -->
+        <div id="trainingPage" class="hidden"><div id="trainingRoot"></div></div>
+
     </main>
 
     <!-- Footer -->
@@ -1155,6 +1223,7 @@
             renderTabs();
             renderLeaderboard();
             renderHome();
+            if (currentPage === 'training' && typeof renderTrainingGrid === 'function' && TR.loaded) renderTrainingGrid(false);
             if (!uiInitialized) {
                 setupSearchListener();
                 setupModalTierInputs();
@@ -1359,8 +1428,7 @@
         }
 
         function syncNavState() {
-            document.getElementById('navBtnHome').className = currentPage === 'home' ? NAV_ACTIVE : NAV_IDLE;
-            document.getElementById('navBtnLeaderboard').className = currentPage === 'rankings' ? NAV_ACTIVE : NAV_IDLE;
+            ['home', 'rankings', 'training'].forEach(p => { document.getElementById(navBtnId(p)).className = currentPage === p ? NAV_ACTIVE : NAV_IDLE; });
             movePill();
         }
 
@@ -1374,6 +1442,7 @@
             });
             homeStaticBuilt = false;
             renderHome(false);
+            if (typeof trainingRelang === 'function') trainingRelang();
             if (typeof renderBossTalk === 'function' && document.getElementById('bossText').textContent) renderBossTalk(false);
             switchMainView(currentView);
             syncNavState();
@@ -1413,7 +1482,7 @@
         }
 
         function pageFromHash() {
-            return location.hash === '#rankings' ? 'rankings' : 'home';
+            return location.hash === '#rankings' ? 'rankings' : location.hash.startsWith('#training') ? 'training' : 'home';
         }
 
         function setupReveal() {
@@ -1450,9 +1519,9 @@
 
         function movePill(target) {
             const pill = document.getElementById('navPill');
-            const active = target && target.nodeType === 1 ? target : document.getElementById(currentPage === 'home' ? 'navBtnHome' : 'navBtnLeaderboard');
+            const active = target && target.nodeType === 1 ? target : document.getElementById(navBtnId(currentPage));
             if (!pill || !active || !active.offsetWidth) return;
-            pill.classList.toggle('hovering', !!(target && target.nodeType === 1 && target.id !== (currentPage === 'home' ? 'navBtnHome' : 'navBtnLeaderboard')));
+            pill.classList.toggle('hovering', !!(target && target.nodeType === 1 && target.id !== navBtnId(currentPage)));
             if (!pill.dataset.init) {
                 pill.style.transition = 'none';
                 pill.dataset.init = '1';
@@ -1476,41 +1545,49 @@
         })();
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => movePill());
 
+        const PAGE_ORDER = ['home', 'rankings', 'training'];
+        const pageEl = p => document.getElementById(p === 'home' ? 'homePage' : p === 'rankings' ? 'rankingsPage' : 'trainingPage');
+        const navBtnId = p => p === 'home' ? 'navBtnHome' : p === 'rankings' ? 'navBtnLeaderboard' : 'navBtnTraining';
+
         function showPage(page, noPush) {
-            const home = document.getElementById('homePage');
-            const rank = document.getElementById('rankingsPage');
             const from = currentPage;
-            const outEl = from === 'home' ? home : rank;
-            const inEl = page === 'home' ? home : rank;
+            const outEl = pageEl(from);
+            const inEl = pageEl(page);
+            const forward = PAGE_ORDER.indexOf(page) >= PAGE_ORDER.indexOf(from);
             const token = ++pageSwitchToken;
             const animateSwitch = pagesReady && from !== page;
             currentPage = page;
             syncNavState();
             if (!noPush && location.hash !== '#' + page) history.pushState(null, '', '#' + page);
+            if (from === 'training' && page !== 'training' && typeof trainingLeave === 'function') trainingLeave();
 
             const enter = () => {
                 if (token !== pageSwitchToken) return;
-                home.classList.toggle('hidden', page !== 'home');
-                rank.classList.toggle('hidden', page !== 'rankings');
-                ['page-out-left', 'page-out-right', 'page-in-left', 'page-in-right'].forEach(c => { home.classList.remove(c); rank.classList.remove(c); });
+                PAGE_ORDER.forEach(p => {
+                    const el = pageEl(p);
+                    el.classList.toggle('hidden', p !== page);
+                    ['page-out-left', 'page-out-right', 'page-in-left', 'page-in-right'].forEach(c => el.classList.remove(c));
+                });
                 window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
                 if (page === 'home') {
                     setupReveal();
                     renderHome(true);
-                } else {
+                } else if (page === 'rankings') {
                     window.__animRows = true;
                     switchMainView(currentView);
                     updateIndicatorPosition();
                     playTabsIntro();
                     setTimeout(updateIndicatorPosition, 50);
+                } else if (typeof trainingEnter === 'function') {
+                    trainingEnter();
                 }
                 void inEl.offsetWidth;
-                inEl.classList.add(page === 'rankings' ? 'page-in-right' : 'page-in-left');
+                inEl.classList.add(forward ? 'page-in-right' : 'page-in-left');
                 setTimeout(() => inEl.classList.remove('page-in-right', 'page-in-left'), 700);
                 pagesReady = true;
             };
             if (animateSwitch) {
-                outEl.classList.add(page === 'rankings' ? 'page-out-left' : 'page-out-right');
+                outEl.classList.add(forward ? 'page-out-left' : 'page-out-right');
                 setTimeout(enter, 230);
             } else {
                 enter();
@@ -2151,7 +2228,7 @@
                 clearTimeout(searchTimer);
                 searchTimer = setTimeout(() => {
                     searchQuery = value;
-                    if (searchQuery && currentPage === 'home') showPage('rankings');
+                    if (searchQuery && currentPage !== 'rankings') showPage('rankings');
                     currentPlayerPage = 1;
                     window.__animRows = true;
                     renderLeaderboard();
@@ -2480,6 +2557,559 @@
             new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { start(); o.disconnect(); } }, { threshold: .35 }).observe(sec);
         } else start();
     })();
+    </script>
+
+    <script>
+/* ===================== TRAINING ===================== */
+const TR = { posts: [], loaded: false, loading: false, error: '', mode: 'all', price: 'all', q: '', form: { modes: [], free: false }, unread: {} };
+
+const trEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const trModes = () => modes.filter(m => m.id !== 'overall');
+const trMode = id => modes.find(m => m.id === id) || { id, name: id, icon: '' };
+const trSkinFull = ign => `https://render.crafty.gg/3d/full/${encodeURIComponent(ign)}`;
+const trSkinBust = ign => `https://render.crafty.gg/3d/bust/${encodeURIComponent(ign)}`;
+const trSkinFallback = ign => `https://vzge.me/full/300/${encodeURIComponent(ign)}`;
+const trImgFallback = "this.onerror=null;this.src=this.dataset.fb||'https://vzge.me/full/300/Steve'";
+
+/* Token quản lý bài: lưu trong trình duyệt của người đăng để họ tự xóa được bài của mình */
+function trTokens() { try { return JSON.parse(localStorage.getItem('bt_tr_tokens') || '{}') || {}; } catch (_) { return {}; } }
+function trSaveToken(id, token) { try { const t = trTokens(); t[id] = token; localStorage.setItem('bt_tr_tokens', JSON.stringify(t)); } catch (_) {} }
+function trDropToken(id) { try { const t = trTokens(); delete t[id]; localStorage.setItem('bt_tr_tokens', JSON.stringify(t)); } catch (_) {} }
+
+function trApi(path, opts) {
+    opts = opts || {};
+    const headers = Object.assign({ 'X-Requested-With': 'bosstier' }, opts.headers || {});
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    return fetch(API_BASE + path, { method: opts.method || 'GET', headers, body: opts.body ? JSON.stringify(opts.body) : undefined })
+        .then(async res => {
+            let data = null;
+            try { data = await res.json(); } catch (_) {}
+            if (!res.ok) { const err = new Error((data && data.error) || ('HTTP ' + res.status)); err.status = res.status; throw err; }
+            return data;
+        });
+}
+
+function trToast(msg, isErr) {
+    let t = document.getElementById('trToast');
+    if (!t) { t = document.createElement('div'); t.id = 'trToast'; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.toggle('err', !!isErr);
+    t.classList.add('show');
+    clearTimeout(trToast.t);
+    trToast.t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function trTimeAgo(value) {
+    const s = Math.max(0, (Date.now() - new Date(value).getTime()) / 1000);
+    if (s < 60) return tr('Vừa xong', 'Just now');
+    if (s < 3600) { const n = Math.floor(s / 60); return tr(n + ' phút trước', n + ' min ago'); }
+    if (s < 86400) { const n = Math.floor(s / 3600); return tr(n + ' giờ trước', n + 'h ago'); }
+    const n = Math.floor(s / 86400); return tr(n + ' ngày trước', n + 'd ago');
+}
+
+function trPriceText(post) {
+    if (post.price && post.price.free) return 'Free';
+    return `${new Intl.NumberFormat('vi-VN').format((post.price && post.price.amount) || 0)} ${tr('VNĐ / giờ', 'VND / hr')}`;
+}
+function trPrice(post) {
+    if (post.price && post.price.free) return `<span class="tr-price free"><i class="fa-solid fa-handshake-angle mr-1"></i>${tr('Free · Giao lưu', 'Free · Casual')}</span>`;
+    return `<span class="tr-price paid"><i class="fa-solid fa-coins mr-1"></i>${trPriceText(post)}</span>`;
+}
+
+function trRankLookup(ign) {
+    const key = String(ign).toLowerCase();
+    const p = players.find(x => String(x.username).toLowerCase() === key);
+    if (!p) return null;
+    const pos = [...players].sort((a, b) => b.points - a.points).findIndex(x => x === p) + 1;
+    return { player: p, pos, title: getPlayerTitle(p.points) };
+}
+
+function trTierBadges(player) {
+    return trModes().filter(m => player.tiers && player.tiers[m.id]).map(m => {
+        const v = player.tiers[m.id], t = getTierClass(v);
+        return `<div class="tier-badge flex flex-col items-center gap-0.5"${tierTipAttr(m, v)}><div class="tier-c w-7 h-7 rounded-full ${t.circle} flex items-center justify-center" style="border-width:2px"><img src="${m.icon}" alt="" class="w-4 h-4 object-contain"></div><span class="tier-l ${t.label} text-[10px] font-black px-1.5 py-0.5 rounded leading-none">${trEsc(v)}</span></div>`;
+    }).join('');
+}
+
+/* ---------- Trang ---------- */
+function trainingEnter() {
+    renderTrainingShell();
+    trLoadPosts();
+}
+function trainingLeave() {}
+function trainingRelang() {
+    if (currentPage !== 'training') return;
+    renderTrainingShell();
+    renderTrainingGrid(false);
+    trCloseModal(true);
+}
+
+async function trLoadPosts() {
+    TR.loading = true; TR.error = '';
+    renderTrainingGrid(false);
+    try {
+        const data = await trApi('/api/training');
+        TR.posts = Array.isArray(data.posts) ? data.posts : [];
+        TR.loaded = true;
+    } catch (e) { TR.error = e.message || 'Error'; }
+    TR.loading = false;
+    renderTrainingGrid(true);
+    trLoadUnread();
+}
+
+function renderTrainingShell() {
+    const root = document.getElementById('trainingRoot');
+    if (!root) return;
+    const modeBtns = [{ id: 'all', name: tr('Tất cả', 'All'), icon: '' }].concat(trModes()).map(m =>
+        `<button type="button" class="tr-filter ${TR.mode === m.id ? 'on' : ''}" data-m="${m.id}" onclick="trSetMode('${m.id}')">${m.icon ? `<img src="${m.icon}" alt="">` : '<i class="fa-solid fa-layer-group text-[11px]"></i>'}${trEsc(m.name)}</button>`).join('');
+    const priceBtns = [['all', tr('Mọi giá', 'Any price')], ['free', 'Free'], ['paid', tr('Trả phí', 'Paid')]].map(([id, label]) =>
+        `<button type="button" class="tr-filter ${TR.price === id ? 'on' : ''}" data-p="${id}" onclick="trSetPrice('${id}')">${label}</button>`).join('');
+    root.innerHTML = `
+        <div class="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div class="max-w-2xl">
+                <div class="flex items-center gap-2 text-green-400 font-bold text-sm tracking-widest uppercase mb-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-ping"></span>${tr('Cộng đồng PvP', 'PvP community')}
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Training</h1>
+                <p class="text-slate-400 text-sm mt-1.5">${tr('Thuê người luyện cùng hoặc tìm bạn giao lưu. Đăng bài của bạn kèm Discord ID hoặc SĐT để mọi người liên hệ.', 'Hire a sparring partner or find someone to practice with. Post yours with your Discord ID or phone so people can reach you.')}</p>
+            </div>
+            <button type="button" class="tr-btn primary self-start lg:self-auto" onclick="trOpenCreate()"><i class="fa-solid fa-plus"></i>${tr('Tạo mục Training', 'Create Training post')}</button>
+        </div>
+        <div class="mb-5 rounded-2xl border border-[#1f2938] bg-[#121822] p-4 flex flex-col gap-3">
+            <div class="flex flex-wrap gap-2" id="trModeFilters">${modeBtns}</div>
+            <div class="flex flex-wrap items-center gap-2 justify-between">
+                <div class="flex flex-wrap gap-2" id="trPriceFilters">${priceBtns}</div>
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+                    <input id="trSearch" class="tr-input" style="padding-left:38px" placeholder="${tr('Tìm theo IGN hoặc tên...', 'Search IGN or name...')}" value="${trEsc(TR.q)}" oninput="trSetQuery(this.value)">
+                </div>
+            </div>
+        </div>
+        <div id="trGrid" class="grid gap-4 lg:grid-cols-2"></div>`;
+}
+
+function trFiltered() {
+    const q = TR.q.trim().toLowerCase();
+    return TR.posts.filter(p => {
+        if (TR.mode !== 'all' && !p.modes.includes(TR.mode)) return false;
+        if (TR.price === 'free' && !(p.price && p.price.free)) return false;
+        if (TR.price === 'paid' && (p.price && p.price.free)) return false;
+        if (q && !(p.ign.toLowerCase().includes(q) || p.name.toLowerCase().includes(q))) return false;
+        return true;
+    });
+}
+
+function renderTrainingGrid(animate) {
+    const grid = document.getElementById('trGrid');
+    if (!grid) return;
+    if (TR.loading && !TR.loaded) { grid.innerHTML = '<div class="tr-skeleton"></div><div class="tr-skeleton"></div><div class="tr-skeleton hidden lg:block"></div><div class="tr-skeleton hidden lg:block"></div>'; return; }
+    if (TR.error) { grid.innerHTML = `<div class="lg:col-span-2 rounded-2xl border border-red-500/30 bg-red-500/5 p-8 text-center text-red-300 font-bold"><i class="fa-solid fa-triangle-exclamation mr-2"></i>${tr('Không tải được danh sách Training.', 'Could not load Training posts.')}<div class="mt-3"><button class="tr-btn ghost" onclick="trLoadPosts()">${tr('Thử lại', 'Retry')}</button></div></div>`; return; }
+    const list = trFiltered();
+    if (!list.length) {
+        grid.innerHTML = `<div class="lg:col-span-2 rounded-2xl border border-dashed border-[#243044] p-12 text-center">
+            <div class="text-4xl mb-3">🥊</div>
+            <div class="text-white font-black text-lg">${TR.posts.length ? tr('Không có bài nào khớp bộ lọc.', 'No posts match your filters.') : tr('Chưa có bài Training nào.', 'No Training posts yet.')}</div>
+            <p class="text-slate-400 text-sm mt-1">${tr('Hãy là người đầu tiên đăng bài!', 'Be the first to post!')}</p>
+            <button class="tr-btn primary mt-5" onclick="trOpenCreate()"><i class="fa-solid fa-plus"></i>${tr('Tạo mục Training', 'Create Training post')}</button></div>`;
+        return;
+    }
+    grid.innerHTML = list.map((p, i) => trCardHtml(p, animate ? i : 0)).join('');
+}
+
+function trContactChips(c) {
+    const out = [];
+    if (c && c.discord) out.push(`<span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-200 truncate"><i class="fa-brands fa-discord text-[#8ea1ff]"></i>${trEsc(c.discord)}</span>`);
+    if (c && c.phone) out.push(`<span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-200"><i class="fa-solid fa-phone text-green-400 text-[10px]"></i>${trEsc(c.phone.slice(0, 3))}•••</span>`);
+    return out.join('<span class="text-slate-600">·</span>');
+}
+
+function trCardHtml(p, i) {
+    const rank = trRankLookup(p.ign);
+    const mine = !!trTokens()[p.id];
+    const profileName = rank ? trEsc(rank.player.username).replace(/'/g, '') : '';
+    const modeChips = p.modes.map(id => { const m = trMode(id); return `<span class="tr-chip"><img src="${m.icon}" alt="">${trEsc(m.name)}</span>`; }).join('');
+    const pop = rank ? `<div class="tr-pop" onclick="event.stopPropagation()">
+            <div class="flex items-center gap-2 mb-2">${titleIconHtml(rank.title, 'w-7 h-7')}<div><div class="text-sm font-black" style="color:${rank.title.color}">${trEsc(rank.title.name)}</div><div class="text-[11px] text-slate-400 font-bold">#${rank.pos} · ${rank.player.points} ${tr('điểm', 'pts')}</div></div></div>
+            <div class="flex flex-wrap gap-2">${trTierBadges(rank.player)}</div>
+            <button type="button" class="tr-btn ghost w-full mt-3 !py-1.5 !text-xs" onclick="openPlayerProfile('${profileName}')">${tr('Xem hồ sơ', 'View profile')}</button>
+        </div>` : '';
+    return `<article class="tr-card" style="--i:${i}" data-id="${trEsc(p.id)}">
+        <div class="tr-skin" ${rank ? `onclick="openPlayerProfile('${profileName}')"` : ''} tabindex="0">
+            ${rank ? `<span class="tr-ribbon"><i class="fa-solid fa-trophy mr-1"></i>#${rank.pos}</span>` : ''}
+            <img class="sk" src="${trSkinFull(p.ign)}" data-fb="${trSkinFallback(p.ign)}" onerror="${trImgFallback}" alt="${trEsc(p.ign)}" loading="lazy">
+            ${pop}
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                    <h3 class="text-lg font-black text-white truncate">${trEsc(p.name)}</h3>
+                    <div class="text-xs font-bold text-slate-400 mt-0.5">IGN <span class="font-mono text-green-300">${trEsc(p.ign)}</span>${rank ? ` <span class="ml-1.5" style="color:${rank.title.color}">· ${trEsc(rank.title.name)}</span>` : ''}</div>
+                </div>
+                ${trPrice(p)}
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-3">${modeChips}</div>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed line-clamp-3 whitespace-pre-line break-words flex-1">${trEsc(p.description) || `<span class="text-slate-500">${tr('Không có mô tả.', 'No description.')}</span>`}</p>
+            <div class="mt-4 flex items-center justify-between gap-3 flex-wrap">
+                <div class="min-w-0 leading-tight"><div class="flex items-center gap-2 flex-wrap">${trContactChips(p.contact)}</div><div class="text-[11px] text-slate-500 font-bold mt-0.5">${trTimeAgo(p.createdAt)}</div></div>
+                <div class="flex items-center gap-2">
+                    ${mine ? `<button type="button" class="tr-btn danger !px-3" title="${tr('Xóa bài', 'Delete')}" onclick="trDelete('${trEsc(p.id)}')"><i class="fa-solid fa-trash"></i></button>` : ''}
+                    <button type="button" class="tr-btn primary relative" data-inbox="${mine ? trEsc(p.id) : ''}" onclick="trOpenContact('${trEsc(p.id)}')"><i class="fa-solid ${mine ? 'fa-inbox' : 'fa-paper-plane'}"></i>${mine ? tr('Tin nhắn', 'Messages') : tr('Liên hệ', 'Contact')}${mine && TR.unread[p.id] ? `<span class="tr-badge">${TR.unread[p.id]}</span>` : ''}</button>
+                </div>
+            </div>
+        </div>
+    </article>`;
+}
+
+/* ---------- Lọc ---------- */
+function trSetMode(id) {
+    TR.mode = id;
+    document.querySelectorAll('#trModeFilters .tr-filter').forEach(b => b.classList.toggle('on', b.dataset.m === id));
+    renderTrainingGrid(true);
+}
+function trSetPrice(id) {
+    TR.price = id;
+    document.querySelectorAll('#trPriceFilters .tr-filter').forEach(b => b.classList.toggle('on', b.dataset.p === id));
+    renderTrainingGrid(true);
+}
+let trSearchTimer;
+function trSetQuery(v) { TR.q = v; clearTimeout(trSearchTimer); trSearchTimer = setTimeout(() => renderTrainingGrid(true), 180); }
+
+/* ---------- Modal chung ---------- */
+function trOpenModal(html, onReady) {
+    const old = document.getElementById('trOverlay');
+    if (old) old.remove();
+    const o = document.createElement('div');
+    o.id = 'trOverlay';
+    o.innerHTML = `<div class="tr-modal" role="dialog" aria-modal="true">${html}</div>`;
+    o.addEventListener('mousedown', e => { if (e.target === o) trCloseModal(); });
+    document.body.appendChild(o);
+    document.body.style.overflow = 'hidden';
+    if (onReady) onReady(o);
+}
+function trCloseModal(now) {
+    if (typeof trStopPoll === 'function') trStopPoll();
+    const o = document.getElementById('trOverlay');
+    if (!o) return;
+    document.body.style.overflow = '';
+    if (now) { o.remove(); return; }
+    o.classList.add('closing');
+    setTimeout(() => o.remove(), 210);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('trOverlay')) trCloseModal(); });
+const trCloseBtn = '<button type="button" onclick="trCloseModal()" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 flex items-center justify-center transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>';
+
+/* ---------- Tạo bài ---------- */
+function trOpenCreate() {
+    TR.form = { modes: [], free: false };
+    const modePicks = trModes().map(m => `<button type="button" class="tr-mode-pick" data-m="${m.id}" onclick="trTogglePick('${m.id}')"><img src="${m.icon}" alt="">${trEsc(m.name)}</button>`).join('');
+    trOpenModal(`${trCloseBtn}
+        <h3 class="text-xl font-black text-white pr-10">${tr('Tạo mục Training', 'Create Training post')}</h3>
+        <form id="trForm" class="mt-5 space-y-4" onsubmit="trSubmit(event)" autocomplete="off">
+            <input type="text" name="website" id="trfWebsite" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" aria-hidden="true">
+            <div><label class="tr-label">Name</label><input id="trfName" class="tr-input" maxlength="40" required placeholder="${tr('Tên hiển thị của bạn', 'Your display name')}"></div>
+            <div class="flex gap-4 items-start">
+                <div class="flex-1"><label class="tr-label">IGN</label><input id="trfIgn" class="tr-input font-mono" maxlength="16" required placeholder="${tr('Tên trong game Minecraft', 'Minecraft username')}" oninput="trIgnPreview(this.value)">
+                    <div id="trfRank" class="mt-2 text-xs font-bold text-slate-500 min-h-[18px]"></div></div>
+                <div id="trfSkin" class="w-[84px] h-[130px] rounded-xl border border-[#1a2230] bg-[#10161d] flex items-center justify-center overflow-hidden text-slate-600 text-xs font-bold text-center">Skin</div>
+            </div>
+            <div><label class="tr-label">Mode <span class="normal-case tracking-normal text-slate-500 font-bold">· ${tr('chọn nhiều', 'pick several')}</span></label><div class="flex flex-wrap gap-2">${modePicks}</div></div>
+            <div><label class="tr-label">${tr('Mô tả', 'Description')}</label><textarea id="trfDesc" class="tr-input" rows="4" maxlength="600" placeholder="${tr('Bạn muốn luyện gì, kinh nghiệm, thời gian rảnh...', 'What you want to train, your experience, free hours...')}" oninput="document.getElementById('trfCount').textContent=this.value.length+'/600'"></textarea><div id="trfCount" class="text-right text-[11px] text-slate-500 font-bold mt-1">0/600</div></div>
+            <div>
+                <label class="tr-label">${tr('Giá', 'Price')}</label>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div id="trfAmountBox" class="flex items-center flex-1 min-w-[200px] tr-input !p-0 overflow-hidden"><input id="trfAmount" inputmode="numeric" class="flex-1 min-w-0 bg-transparent outline-none px-3.5 py-2.5 font-bold" placeholder="10.000" oninput="trFormatAmount(this)"><span class="px-3 text-xs font-extrabold text-slate-400 whitespace-nowrap border-l border-[#1f2938] py-3">${tr('VNĐ / giờ', 'VND / hour')}</span></div>
+                    <button type="button" id="trfFree" class="tr-mode-pick !py-2.5" onclick="trToggleFree()"><i class="fa-solid fa-handshake-angle"></i>Free · ${tr('Giao lưu', 'Casual')}</button>
+                </div>
+                <p class="text-[11px] text-slate-500 font-bold mt-1.5">${tr('Ví dụ: 10.000 VNĐ / giờ. Chọn Free nếu chỉ muốn giao lưu, không cần thuê.', 'Example: 10,000 VND / hour. Pick Free if you only want to practice together.')}</p>
+            </div>
+            <div>
+                <label class="tr-label">${tr('Liên hệ', 'Contact')} <span class="normal-case tracking-normal text-slate-500 font-bold">· ${tr('nhập ít nhất một', 'enter at least one')}</span></label>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div class="relative"><i class="fa-brands fa-discord absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8ea1ff]"></i><input id="trfDiscord" class="tr-input" style="padding-left:38px" maxlength="40" placeholder="${tr('Discord ID hoặc tên', 'Discord ID or username')}"></div>
+                    <div class="relative"><i class="fa-solid fa-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-green-400 text-sm"></i><input id="trfPhone" class="tr-input" style="padding-left:38px" inputmode="tel" maxlength="20" placeholder="${tr('Số điện thoại (không bắt buộc)', 'Phone (optional)')}"></div>
+                </div>
+                <p class="text-[11px] text-slate-500 font-bold mt-1.5">${tr('Thông tin liên hệ sẽ hiển thị công khai cho mọi người xem bài. Discord ID là dãy số trong Discord (bật Developer Mode, chuột phải vào tên bạn, Copy User ID).', 'Contact info is shown publicly with your post. Your Discord ID is the number in Discord (turn on Developer Mode, right-click yourself, Copy User ID).')}</p>
+            </div>
+            <div id="trfErr" class="text-sm font-bold text-red-400 min-h-[20px]"></div>
+            <div class="flex gap-2 justify-end"><button type="button" class="tr-btn ghost" onclick="trCloseModal()">${tr('Hủy', 'Cancel')}</button><button type="submit" id="trfSubmit" class="tr-btn primary"><i class="fa-solid fa-paper-plane"></i>${tr('Đăng bài', 'Post')}</button></div>
+        </form>`, () => setTimeout(() => { const el = document.getElementById('trfName'); if (el) el.focus(); }, 120));
+}
+
+function trTogglePick(id) {
+    const i = TR.form.modes.indexOf(id);
+    if (i >= 0) TR.form.modes.splice(i, 1); else TR.form.modes.push(id);
+    document.querySelectorAll('#trForm .tr-mode-pick[data-m]').forEach(b => b.classList.toggle('on', TR.form.modes.includes(b.dataset.m)));
+}
+function trToggleFree() {
+    TR.form.free = !TR.form.free;
+    document.getElementById('trfFree').classList.toggle('on', TR.form.free);
+    document.getElementById('trfAmountBox').style.opacity = TR.form.free ? '.4' : '1';
+    document.getElementById('trfAmount').disabled = TR.form.free;
+}
+function trFormatAmount(el) {
+    const digits = el.value.replace(/\D/g, '').slice(0, 8);
+    el.value = digits ? new Intl.NumberFormat('vi-VN').format(Number(digits)) : '';
+}
+let trIgnTimer;
+function trIgnPreview(v) {
+    clearTimeout(trIgnTimer);
+    trIgnTimer = setTimeout(() => {
+        const box = document.getElementById('trfSkin'), rankEl = document.getElementById('trfRank');
+        if (!box) return;
+        v = v.trim();
+        if (!/^[A-Za-z0-9_]{3,16}$/.test(v)) { box.textContent = 'Skin'; rankEl.textContent = ''; return; }
+        box.innerHTML = `<img src="${trSkinFull(v)}" data-fb="${trSkinFallback(v)}" onerror="${trImgFallback}" alt="" class="w-full h-full object-contain">`;
+        const r = trRankLookup(v);
+        rankEl.innerHTML = r ? `<span style="color:${r.title.color}"><i class="fa-solid fa-trophy mr-1"></i>${tr('Có trong bảng xếp hạng', 'On the leaderboard')}: #${r.pos} · ${trEsc(r.title.name)} · ${r.player.points} ${tr('điểm', 'pts')}</span>` : '';
+    }, 250);
+}
+
+async function trSubmit(e) {
+    e.preventDefault();
+    const err = document.getElementById('trfErr'), btn = document.getElementById('trfSubmit');
+    err.textContent = '';
+    const body = {
+        name: document.getElementById('trfName').value,
+        ign: document.getElementById('trfIgn').value.trim(),
+        modes: TR.form.modes,
+        description: document.getElementById('trfDesc').value,
+        free: TR.form.free,
+        amount: document.getElementById('trfAmount').value,
+        discord: document.getElementById('trfDiscord').value.trim(),
+        phone: document.getElementById('trfPhone').value.trim(),
+        website: document.getElementById('trfWebsite').value
+    };
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(body.ign)) { err.textContent = tr('IGN phải dài 3–16 ký tự, chỉ gồm chữ, số và dấu gạch dưới.', 'IGN must be 3–16 characters: letters, numbers and underscores.'); return; }
+    if (!body.modes.length) { err.textContent = tr('Hãy chọn ít nhất một mode.', 'Pick at least one mode.'); return; }
+    if (!body.free && !body.amount) { err.textContent = tr('Hãy nhập giá mỗi giờ, hoặc chọn Free.', 'Enter a price per hour, or pick Free.'); return; }
+    if (!body.discord && !body.phone) { err.textContent = tr('Hãy nhập Discord ID hoặc số điện thoại để người khác liên hệ.', 'Enter a Discord ID or phone number so people can contact you.'); return; }
+    btn.disabled = true;
+    try {
+        const data = await trApi('/api/training', { method: 'POST', body });
+        trSaveToken(data.post.id, data.manageToken);
+        TR.posts.unshift(data.post);
+        TR.mode = 'all'; TR.price = 'all'; TR.q = '';
+        trCloseModal();
+        renderTrainingShell(); renderTrainingGrid(true);
+        trToast(tr('Đã đăng bài Training!', 'Your Training post is live!'));
+    } catch (ex) {
+        err.textContent = ex.message;
+        btn.disabled = false;
+    }
+}
+
+async function trDelete(id) {
+    const token = trTokens()[id];
+    if (!token) return;
+    if (!confirm(tr('Xóa bài Training này?', 'Delete this Training post?'))) return;
+    try {
+        await trApi('/api/training/' + encodeURIComponent(id), { method: 'DELETE', headers: { 'X-Manage-Token': token } });
+        trDropToken(id);
+        TR.posts = TR.posts.filter(p => p.id !== id);
+        renderTrainingGrid(false);
+        trToast(tr('Đã xóa bài.', 'Post deleted.'));
+    } catch (e) {
+        if (e.status === 404) { trDropToken(id); TR.posts = TR.posts.filter(p => p.id !== id); renderTrainingGrid(false); }
+        trToast(e.message, true);
+    }
+}
+
+/* ---------- Liên hệ ---------- */
+function trCopy(text, btn) {
+    try { navigator.clipboard.writeText(text); } catch (_) {}
+    const old = btn.innerHTML;
+    btn.innerHTML = '<i class="fa-solid fa-check text-green-400"></i>';
+    setTimeout(() => { btn.innerHTML = old; }, 1300);
+}
+
+function trContactRow(icon, label, value, actions) {
+    return `<div class="rounded-2xl border border-[#243044] bg-[#141b26] p-4">
+        <div class="tr-label !mb-2">${icon}${label}</div>
+        <div class="flex items-center gap-2 flex-wrap">
+            <div class="flex-1 min-w-0 text-white font-black truncate">${trEsc(value)}</div>
+            <button type="button" class="tr-btn ghost !py-2" data-copy="${trEsc(value)}" onclick="trCopy(this.dataset.copy, this)"><i class="fa-regular fa-copy"></i>${tr('Sao chép', 'Copy')}</button>
+            ${actions}
+        </div></div>`;
+}
+
+/* ---------- Nhắn trực tiếp trên web ---------- */
+function trLs(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (_) {} return null; }
+function trVisitorId() {
+    let id = trLs('bt_visitor');
+    if (!id || !/^[A-Za-z0-9_-]{16,64}$/.test(id)) {
+        const a = new Uint8Array(18);
+        try { crypto.getRandomValues(a); } catch (_) { for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256); }
+        id = Array.from(a, b => b.toString(36).padStart(2, '0')).join('').slice(0, 32);
+        trLs('bt_visitor', id);
+    }
+    return id;
+}
+const TRC = { postId: null, thread: null, timer: null, last: '', busy: false };
+function trStopPoll() { clearInterval(TRC.timer); TRC.timer = null; }
+function trStartPoll(fn) { trStopPoll(); TRC.timer = setInterval(() => { if (!document.getElementById('trOverlay')) return trStopPoll(); if (!document.hidden) fn(); }, 6000); }
+function trClock(v) { const d = new Date(v); if (isNaN(d)) return ''; const t = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString() + ' ' + t; }
+function trBubbles(msgs, meRole, empty) {
+    if (!msgs.length) return `<div class="text-center text-xs font-bold text-slate-500 py-6">${empty}</div>`;
+    return msgs.map(m => `<div class="flex flex-col ${m.from === meRole ? 'items-end' : 'items-start'}"><div class="tr-bubble ${m.from === meRole ? 'me' : 'them'}">${trEsc(m.text)}</div><div class="text-[10px] font-bold text-slate-500 mt-0.5 px-1">${m.from === meRole ? '' : trEsc(m.senderName) + ' · '}${trClock(m.createdAt)}</div></div>`).join('');
+}
+function trPaint(boxId, html) {
+    const box = document.getElementById(boxId); if (!box) return;
+    if (TRC.last === html && box.dataset.k === boxId) return;
+    const stick = box.scrollHeight - box.scrollTop - box.clientHeight < 60 || !box.dataset.k;
+    TRC.last = html; box.dataset.k = boxId; box.innerHTML = html;
+    if (stick) box.scrollTop = box.scrollHeight;
+}
+
+/* khách: một cuộc trò chuyện với chủ bài */
+async function trVisitorRefresh() {
+    if (!TRC.postId) return;
+    try {
+        const d = await trApi('/api/training/' + encodeURIComponent(TRC.postId) + '/messages', { headers: { 'X-Visitor-Id': trVisitorId() } });
+        trPaint('trChatBox', trBubbles(d.messages, 'visitor', tr('Chưa có tin nhắn. Hãy chào người đăng bài!', 'No messages yet. Say hi!')));
+    } catch (e) {
+        if (e.status === 404) { trPaint('trChatBox', `<div class="text-center text-xs font-bold text-red-300 py-6">${trEsc(e.message)}</div>`); trStopPoll(); }
+    }
+}
+async function trVisitorSend(e) {
+    e.preventDefault();
+    if (TRC.busy) return;
+    const ta = document.getElementById('trChatText'), nm = document.getElementById('trChatName'), btn = document.getElementById('trChatSend');
+    const text = ta.value.trim(); if (!text) return;
+    TRC.busy = true; btn.disabled = true;
+    trLs('bt_tr_name', nm.value.trim());
+    try {
+        await trApi('/api/training/' + encodeURIComponent(TRC.postId) + '/messages', { method: 'POST', headers: { 'X-Visitor-Id': trVisitorId() }, body: { text, name: nm.value.trim() } });
+        ta.value = ''; TRC.last = '';
+        await trVisitorRefresh();
+    } catch (err) { trToast(err.message, true); }
+    TRC.busy = false; btn.disabled = false; ta.focus();
+}
+
+/* chủ bài: hộp thư gồm nhiều cuộc trò chuyện */
+function trGroupThreads(msgs) {
+    const map = {};
+    msgs.forEach(m => { (map[m.thread] = map[m.thread] || { thread: m.thread, msgs: [], unread: 0, name: '' }); const g = map[m.thread]; g.msgs.push(m); if (m.from === 'visitor') { g.name = m.senderName; if (!m.read) g.unread++; } });
+    return Object.values(map).sort((a, b) => new Date(b.msgs[b.msgs.length - 1].createdAt) - new Date(a.msgs[a.msgs.length - 1].createdAt));
+}
+async function trOwnerFetch(postId) {
+    const token = trTokens()[postId]; if (!token) throw new Error('no token');
+    const d = await trApi('/api/training/' + encodeURIComponent(postId) + '/messages', { headers: { 'X-Manage-Token': token } });
+    return trGroupThreads(d.messages);
+}
+async function trOwnerRefresh() {
+    if (!TRC.postId) return;
+    try {
+        const threads = await trOwnerFetch(TRC.postId);
+        TR.unread[TRC.postId] = 0;
+        const body = document.getElementById('trInbox'); if (!body) return;
+        if (TRC.thread) {
+            const g = threads.find(t => t.thread === TRC.thread);
+            trPaint('trChatBox', trBubbles(g ? g.msgs : [], 'owner', ''));
+            if (g && g.unread) trApi('/api/training/' + encodeURIComponent(TRC.postId) + '/messages/read', { method: 'POST', headers: { 'X-Manage-Token': trTokens()[TRC.postId] }, body: {} }).catch(() => {});
+        } else {
+            const html = threads.length ? threads.map(t => { const l = t.msgs[t.msgs.length - 1]; return `<button type="button" class="tr-thread" onclick="trOwnerOpenThread('${t.thread}')"><span class="w-9 h-9 rounded-full bg-[#1c2636] flex items-center justify-center text-green-300 font-black shrink-0">${trEsc((t.name || '?').charAt(0).toUpperCase())}</span><span class="min-w-0 flex-1 text-left"><span class="block text-sm font-black text-white truncate">${trEsc(t.name || tr('Ẩn danh', 'Anonymous'))}</span><span class="block text-xs font-bold text-slate-400 truncate">${l.from === 'owner' ? tr('Bạn: ', 'You: ') : ''}${trEsc(l.text)}</span></span>${t.unread ? `<span class="tr-badge">${t.unread}</span>` : ''}</button>`; }).join('') : `<div class="text-center text-xs font-bold text-slate-500 py-8">${tr('Chưa có ai nhắn tin cho bài này.', 'Nobody has messaged this post yet.')}</div>`;
+            if (TRC.last !== html) { TRC.last = html; document.getElementById('trThreads').innerHTML = html; }
+        }
+        trRenderGridBadges();
+    } catch (_) {}
+}
+function trOwnerOpenThread(thread) {
+    TRC.thread = thread; TRC.last = '';
+    document.getElementById('trThreads').classList.add('hidden');
+    document.getElementById('trThreadView').classList.remove('hidden');
+    document.getElementById('trChatBox').innerHTML = ''; delete document.getElementById('trChatBox').dataset.k;
+    trOwnerRefresh();
+    setTimeout(() => { const t = document.getElementById('trChatText'); if (t) t.focus(); }, 60);
+}
+function trOwnerBack() {
+    TRC.thread = null; TRC.last = '';
+    document.getElementById('trThreads').classList.remove('hidden');
+    document.getElementById('trThreadView').classList.add('hidden');
+    trOwnerRefresh();
+}
+async function trOwnerSend(e) {
+    e.preventDefault();
+    if (TRC.busy || !TRC.thread) return;
+    const ta = document.getElementById('trChatText'), btn = document.getElementById('trChatSend');
+    const text = ta.value.trim(); if (!text) return;
+    TRC.busy = true; btn.disabled = true;
+    try {
+        await trApi('/api/training/' + encodeURIComponent(TRC.postId) + '/messages', { method: 'POST', headers: { 'X-Manage-Token': trTokens()[TRC.postId] }, body: { text, thread: TRC.thread } });
+        ta.value = ''; TRC.last = '';
+        await trOwnerRefresh();
+    } catch (err) { trToast(err.message, true); }
+    TRC.busy = false; btn.disabled = false; ta.focus();
+}
+
+/* số tin chưa đọc trên nút của bài mình */
+async function trLoadUnread() {
+    const ids = TR.posts.filter(p => trTokens()[p.id]).map(p => p.id);
+    await Promise.all(ids.map(async id => {
+        try { const th = await trOwnerFetch(id); TR.unread[id] = th.reduce((n, t) => n + t.unread, 0); } catch (_) {}
+    }));
+    trRenderGridBadges();
+}
+function trRenderGridBadges() {
+    document.querySelectorAll('#trGrid [data-inbox]').forEach(b => {
+        const n = TR.unread[b.dataset.inbox] || 0;
+        const el = b.querySelector('.tr-badge');
+        if (n && !el) b.insertAdjacentHTML('beforeend', `<span class="tr-badge">${n}</span>`);
+        else if (n && el) el.textContent = n;
+        else if (!n && el) el.remove();
+    });
+}
+
+function trOpenContact(postId) {
+    const post = TR.posts.find(p => p.id === postId);
+    if (!post) return;
+    const mine = !!trTokens()[postId];
+    TRC.postId = postId; TRC.thread = null; TRC.last = ''; TRC.busy = false;
+    const head = `${trCloseBtn}
+        <div class="flex items-center gap-3 pr-10">
+            <img src="${trSkinBust(post.ign)}" data-fb="https://vzge.me/bust/128/${encodeURIComponent(post.ign)}" onerror="${trImgFallback}" class="w-14 h-14 rounded-xl bg-[#10161d] border border-[#1a2230] object-contain" alt="">
+            <div class="min-w-0"><h3 class="text-lg font-black text-white truncate">${trEsc(post.name)}</h3><div class="text-xs font-bold text-slate-400">IGN <span class="font-mono text-green-300">${trEsc(post.ign)}</span> · ${trEsc(trPriceText(post))}</div></div>
+        </div>`;
+    if (mine) {
+        trOpenModal(`${head}
+        <div id="trInbox" class="mt-4">
+            <div class="tr-label"><i class="fa-solid fa-inbox mr-1"></i>${tr('Tin nhắn gửi đến bài của bạn', 'Messages to your post')}</div>
+            <div id="trThreads" class="space-y-2 max-h-[50vh] overflow-y-auto"><div class="text-center text-xs font-bold text-slate-500 py-8">${tr('Đang tải...', 'Loading...')}</div></div>
+            <div id="trThreadView" class="hidden">
+                <button type="button" class="tr-btn ghost !py-1.5 !text-xs mb-3" onclick="trOwnerBack()"><i class="fa-solid fa-arrow-left"></i>${tr('Tất cả', 'All')}</button>
+                <div id="trChatBox" class="tr-chatbox"></div>
+                <form class="flex gap-2 mt-3" onsubmit="trOwnerSend(event)"><input id="trChatText" class="tr-input" maxlength="500" autocomplete="off" placeholder="${tr('Trả lời...', 'Reply...')}"><button id="trChatSend" class="tr-btn primary" type="submit"><i class="fa-solid fa-paper-plane"></i></button></form>
+            </div>
+        </div>`);
+        trOwnerRefresh(); trStartPoll(trOwnerRefresh);
+        return;
+    }
+    const c = post.contact || {};
+    let rows = '';
+    if (c.discord) {
+        const isId = /^\d{15,21}$/.test(c.discord);
+        rows += trContactRow('<i class="fa-brands fa-discord mr-1"></i>', isId ? 'Discord ID' : 'Discord', c.discord,
+            isId ? `<a class="tr-btn discord !py-2" href="https://discord.com/users/${c.discord}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>${tr('Mở Discord', 'Open Discord')}</a>` : '');
+    }
+    if (c.phone) {
+        const digits = c.phone.replace(/\D/g, '');
+        rows += trContactRow('<i class="fa-solid fa-phone mr-1"></i>', tr('Số điện thoại', 'Phone'), c.phone,
+            `<a class="tr-btn ghost !py-2" href="tel:${trEsc(c.phone)}"><i class="fa-solid fa-phone"></i>${tr('Gọi', 'Call')}</a><a class="tr-btn ghost !py-2" href="https://zalo.me/${digits}" target="_blank" rel="noopener">Zalo</a>`);
+    }
+    trOpenModal(`${head}
+        <div class="mt-4 rounded-2xl border border-green-500/30 bg-[#0f1a17] p-4">
+            <div class="tr-label !mb-2 !text-green-400"><i class="fa-solid fa-comments mr-1"></i>${tr('Nhắn trực tiếp trên web', 'Message on the website')}</div>
+            <div id="trChatBox" class="tr-chatbox"><div class="text-center text-xs font-bold text-slate-500 py-6">${tr('Đang tải...', 'Loading...')}</div></div>
+            <form class="mt-3 space-y-2" onsubmit="trVisitorSend(event)">
+                <input id="trChatName" class="tr-input !py-2" maxlength="30" autocomplete="off" value="${trEsc(trLs('bt_tr_name') || '')}" placeholder="${tr('Tên của bạn (không bắt buộc)', 'Your name (optional)')}">
+                <div class="flex gap-2"><input id="trChatText" class="tr-input" maxlength="500" autocomplete="off" placeholder="${tr('Viết tin nhắn...', 'Write a message...')}"><button id="trChatSend" class="tr-btn primary" type="submit"><i class="fa-solid fa-paper-plane"></i>${tr('Gửi', 'Send')}</button></div>
+            </form>
+            <p class="text-[11px] text-slate-500 font-bold mt-2">${tr('Người đăng sẽ trả lời tại đây. Hãy quay lại trang này trên cùng trình duyệt để xem phản hồi.', 'The poster will reply here. Come back to this page in the same browser to see replies.')}</p>
+        </div>
+        ${rows ? `<div class="tr-label mt-4 !mb-0">${tr('Hoặc liên hệ trực tiếp', 'Or reach out directly')}</div><div class="mt-2 space-y-3">${rows}</div>` : ''}
+        <p class="mt-3 text-[11px] text-slate-500 font-bold">${tr('Hãy thỏa thuận rõ giá và thời gian trước khi luyện cùng. BOSS TIER không thu phí và không đứng ra giao dịch.', 'Agree on price and time before you train. BOSS TIER takes no fee and does not handle payments.')}</p>`);
+    trVisitorRefresh(); trStartPoll(trVisitorRefresh);
+}
+
     </script>
 </body>
 </html>
