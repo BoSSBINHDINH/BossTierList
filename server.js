@@ -25,7 +25,7 @@ app.use(cors({
     return callback(new Error('Origin not allowed'));
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'X-Admin-Key']
+  allowedHeaders: ['Content-Type', 'X-Admin-Key', 'X-Requested-With', 'X-Manage-Token', 'X-Visitor-Id']
 }));
 app.use(express.json({ limit: '100kb' }));
 
@@ -82,6 +82,15 @@ function cleanPlayerInput(body) {
 }
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
+function adminKeyOk(req) {
+  const expected = Buffer.from(process.env.ADMIN_API_KEY || '');
+  const supplied = Buffer.from(req.get('x-admin-key') || '');
+  return expected.length > 0 && expected.length === supplied.length && crypto.timingSafeEqual(expected, supplied);
+}
+
+// Mục Training: đăng nhập Discord, bài đăng và tin nhắn
+require('./lib/training').register(app, { getDb: connectDatabase, adminKeyOk });
 
 app.get('/api/players', async (_req, res, next) => {
   try {
